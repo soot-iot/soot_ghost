@@ -1,0 +1,21 @@
+[
+  verbose: false,
+  private: false,
+  skip: false,
+  router: "",
+  exit: "Low",
+  format: "txt",
+  out: "",
+  threshold: "low",
+  # Traversal.FileModule: the only file touched is the agent's memory file,
+  #   at the path the firmware configures (`:memory_path`), never one that
+  #   comes from the model or the network.
+  # DOS.ModuleConcat: SootGhost.supervisor_name/1 names the supervisor after
+  #   the ghost's process name, an atom the firmware supplies at start.
+  ignore: ["Traversal.FileModule", "DOS.ModuleConcat"],
+  ignore_files: [],
+  details: nil,
+  all_details: nil,
+  mark_skip_all: nil,
+  clear_skip: nil
+]

@@ -1,0 +1,11 @@
+_build/
+deps/
+*.beam
+*.ez
+erl_crash.dump
+.elixir_ls/
+cover/
+doc/
+priv/plts/*.plt
+priv/plts/*.plt.hash
+tmp/
