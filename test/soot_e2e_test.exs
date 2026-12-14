@@ -140,15 +140,17 @@ defmodule SootGhost.SootE2ETest do
         "Claimed config slot 2 as the operator asked."
       ])
 
-    start_supervised!(
-      {SootGhost,
-       device: GhostDevice,
-       provider: {:session, model_fun: Script.model_fun(script), model_name: "scripted"},
-       reporters: [{SootGhost.Reporter.Soot, device: GhostDevice, shadow_key: :ghost_status}],
-       sources: [commands: [:ask], telemetry: :default],
-       boot_event: false,
-       settle_ms: 20}
-    )
+    start_supervised!({
+      SootGhost,
+      # Only the command: with `telemetry: :default` the health findings a
+      # freshly booted device raises would wake the agent first.
+      device: GhostDevice,
+      provider: {:session, model_fun: Script.model_fun(script), model_name: "scripted"},
+      reporters: [{SootGhost.Reporter.Soot, device: GhostDevice, shadow_key: :ghost_status}],
+      sources: [commands: [:ask]],
+      boot_event: false,
+      settle_ms: 20
+    })
 
     # The backend sends the command the ghost listens for. (The sources
     # process registers with the device's dispatcher as it starts.)
