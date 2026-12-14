@@ -78,10 +78,9 @@ defmodule SootGhost.MixProject do
 
   defp deps do
     [
-      # The agent harness: loop, session, Lua sandbox. soot_ghost needs the
-      # `Epix.Lua.Api` extension point (branch `lua-extension-apis`) to install
-      # its `soot` and `ghost` tables into the sandbox.
-      sibling(:epix, "../../epix", github: "lawik/epix", branch: "lua-extension-apis"),
+      # The agent harness: loop, session, Lua sandbox. soot_ghost installs its
+      # `soot` and `ghost` tables through Epix's `Epix.Lua.Api` extension point.
+      sibling(:epix, "../../epix", github: "lawik/epix", branch: "main"),
       {:jason, "~> 1.4"},
       {:telemetry, "~> 1.0"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
@@ -91,12 +90,14 @@ defmodule SootGhost.MixProject do
       {:sobelow, "~> 0.19", only: [:dev, :test], runtime: false},
       {:spellweaver, "~> 0.1.8", only: [:dev, :test], runtime: false},
 
-      # For the end-to-end test only: a real Soot device against the in-process
-      # backend that soot_device_protocol ships for tests.
+      # Not a runtime dependency (see below). Here for the end-to-end test, a
+      # real Soot device against the in-process backend that
+      # soot_device_protocol ships for tests, and so that dialyzer checks
+      # `SootGhost.Device.Soot` against the real modules.
       sibling(:soot_device, "../soot_device",
         github: "soot-iot/soot_device",
         branch: "main",
-        only: :test
+        only: [:dev, :test]
       )
 
       # Not dependencies of this library, on purpose. The firmware adds what
@@ -114,7 +115,7 @@ defmodule SootGhost.MixProject do
   # epix repositories can be worked on together.
   defp sibling(app, path, git_opts) do
     if File.dir?(Path.expand(path, __DIR__)),
-      do: {app, [path: path] ++ Keyword.take(git_opts, [:only, :optional])},
+      do: {app, [path: path] ++ Keyword.take(git_opts, [:only, :optional, :runtime])},
       else: {app, git_opts}
   end
 end

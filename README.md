@@ -113,9 +113,8 @@ Nothing here is on Hex.
 {:bodge_hailo, github: "lawik/bodge_hailo", targets: :rpi5_hailo10}
 ```
 
-`soot_ghost` needs Epix with the `Epix.Lua.Api` extension point, which is on
-the `lua-extension-apis` branch of `lawik/epix` (a checkout at `../../epix`
-is used when present). `soot_device` and `bodge_hailo` are the firmware's
+Epix comes from `lawik/epix` `main` (a checkout at `../../epix` is used when
+present). `soot_device` and `bodge_hailo` are the firmware's
 dependencies, not this library's; without them the Soot adapter and the Hailo
 engine simply are not used.
 

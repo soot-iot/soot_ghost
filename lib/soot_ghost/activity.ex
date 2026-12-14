@@ -52,6 +52,15 @@ defmodule SootGhost.Activity do
   defmodule State do
     @moduledoc false
     defstruct wake: 0, step: 0, pending_tokens: 0, pending_ms: 0, total_tokens: 0, total_ms: 0
+
+    @type t :: %__MODULE__{
+            wake: non_neg_integer(),
+            step: non_neg_integer(),
+            pending_tokens: non_neg_integer(),
+            pending_ms: non_neg_integer(),
+            total_tokens: non_neg_integer(),
+            total_ms: non_neg_integer()
+          }
   end
 
   @type input ::
