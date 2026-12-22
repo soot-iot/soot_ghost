@@ -18,3 +18,6 @@ agent half of `try_hailo`.
   telemetry stream.
 * Providers: the device's Hailo-10H (`SootGhost.Hailo.Backend`, with a model
   catalog) or any `req_llm` provider.
+* `mix soot_ghost.hailo.firmware`: fetches Hailo's accelerator firmware into
+  the firmware project's root filesystem overlay, since the Hailo systems do
+  not carry it.

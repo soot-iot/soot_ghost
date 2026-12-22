@@ -217,6 +217,27 @@ end
 ]
 ```
 
+The systems carry HailoRT and the kernel driver but not the accelerator's
+firmware, which is Hailo's proprietary download and not redistributable.
+Fetch it into the root filesystem overlay before building, and keep it out of
+version control:
+
+```sh
+MIX_TARGET=rpi5_hailo10 mix soot_ghost.hailo.firmware
+echo /rootfs_overlay/lib/firmware/hailo/ >> .gitignore
+```
+
+or have every build make sure it is there:
+
+```elixir
+# mix.exs
+defp aliases, do: [firmware: ["soot_ghost.hailo.firmware", "firmware"]]
+```
+
+The download (37 MB for the Hailo-10H, about 110 MB unpacked) is cached and
+checked against a known SHA-256. `mix help soot_ghost.hailo.firmware` has the
+options, including `--chip hailo8` for the Hailo-8 systems.
+
 The first wake downloads the HEF (1.8 GB for the 1.7B) to
 `/data/bodge_hailo/models` and loads it, so it is slow; `RingLogger.attach`
 shows the agent working through `SootGhost.Reporter.Log`.
